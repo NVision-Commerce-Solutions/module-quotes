@@ -22,8 +22,8 @@ if (!empty($ordersResponse)) {
         </div>
     </form>
     <?php if ($this->getSearchString()): ?>
-        <?= __('Current filter')?>: <?= $this->getSearchString()?>
-        <a href="<?= $this->getFilterActionUrl()?>"><?= __('Reset') ?></a>
+        <?= $escaper->escapeHtml(__('Current filter')) ?>: <?= $escaper->escapeHtml($this->getSearchString()) ?>
+        <a href="<?= $escaper->escapeUrl($this->getFilterActionUrl()) ?>"><?= $escaper->escapeHtml(__('Reset')) ?></a>
     <?php endif; ?>
     <table class="data table table-order-items history" id="my-orders-table">
         <thead>

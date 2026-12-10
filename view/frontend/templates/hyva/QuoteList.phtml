@@ -30,8 +30,8 @@ if (!empty($ordersResponse)) {
     </form>
 
     <?php if ($block->getSearchString()): ?>
-    <?= __('Current filter')?>: <?= $block->getSearchString()?>
-    <a href="<?= $block->getFilterActionUrl()?>"><?= __('Reset') ?></a>
+    <?= $escaper->escapeHtml(__('Current filter')) ?>: <?= $escaper->escapeHtml($block->getSearchString()) ?>
+    <a href="<?= $escaper->escapeUrl($block->getFilterActionUrl()) ?>"><?= $escaper->escapeHtml(__('Reset')) ?></a>
     <?php endif; ?>
     <div class="card mb-6 overflow-x-auto">
         <table id="my-orders-table" class="w-full">
